@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="A small interactive web app built and deployed with Docker.">
+    <title>My Docker Web App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-card">
+      <p class="eyebrow">A tiny app, ready to ship</p>
+      <h1>Welcome to My Docker App</h1>
+      <p class="intro">A little color, a little counting, and a complete CI/CD journey behind the scenes.</p>
+
+      <section class="counter-panel" aria-labelledby="counter-label">
+        <p id="counter-label" class="counter-label">Button clicks</p>
+        <output id="clickCount" class="counter-value" aria-live="polite">0</output>
+        <div class="button-row">
+          <button id="clickButton" class="button button-primary" type="button">Count a click</button>
+          <button id="resetButton" class="button button-secondary" type="button">Reset</button>
+        </div>
+      </section>
+
+      <button id="colorButton" class="button button-color" type="button">
+        <span class="color-swatch" aria-hidden="true"></span>
+        Change background
+      </button>
+      <p id="colorStatus" class="visually-hidden" aria-live="polite"></p>
+      <p class="footer-note">Made for the open web. Packaged with Docker.</p>
+    </main>
+  </body>
+</html>

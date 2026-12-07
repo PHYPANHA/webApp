@@ -1,0 +1,6 @@
+.git
+.gitignore
+README.md
+Jenkinsfile
+sonar-project.properties
+*.md
