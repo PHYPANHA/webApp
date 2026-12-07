@@ -1,16 +1,18 @@
-# My Docker Web App
+# Little Library
 
-A small, responsive HTML/CSS/JavaScript app based on the book's example. It includes a click counter, a reset button, and a background color changer.
+A private, responsive PDF bookshelf. Import books you have downloaded or copied to your device, read them in the browser, and revisit recently opened books or your reading history.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this directory with any static file server.
+Open `index.html` in a browser, or serve this directory with any static file server. Choose **Add a book** to pick PDF files from your device; the app does not scan your Downloads or other folders automatically. Books and reading history are stored in this browser using IndexedDB. No account or network connection is needed.
+
+Removing a book takes it out of the app's library but does not delete the original file from your device. Browser storage can be cleared by your browser settings, so keep important PDFs backed up in your usual files.
 
 ## Run with Docker
 
 ```sh
-docker build -t my-docker-webapp .
-docker run --rm -p 8081:80 my-docker-webapp
+docker build -t little-library .
+docker run --rm -p 8081:80 little-library
 ```
 
 Open <http://localhost:8081>.
@@ -26,6 +28,6 @@ Configure Jenkins with:
 - A SonarQube Scanner tool named `SonarQubeScanner`
 - A username/password credential named `dockerhub-credentials`
 - Docker and Trivy installed and available to the Jenkins agent
-- A build parameter named `DOCKERHUB_IMAGE`, such as `your-dockerhub-user/my-docker-webapp`
+- A build parameter named `DOCKERHUB_IMAGE`, such as `your-dockerhub-user/little-library`
 
 The deploy stage runs on the Jenkins agent and maps the app to port 8081. Ensure that port is available and that the agent is authorized to run Docker.

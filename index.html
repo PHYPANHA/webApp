@@ -3,33 +3,87 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111827">
-    <meta name="description" content="A small interactive web app built and deployed with Docker.">
-    <title>My Docker Web App</title>
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A private bookshelf for reading and keeping track of your PDF books.">
+    <title>Little Library — Your books, all in one place</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="app-card">
-      <p class="eyebrow">A tiny app, ready to ship</p>
-      <h1>Welcome to My Docker App</h1>
-      <p class="intro">A little color, a little counting, and a complete CI/CD journey behind the scenes.</p>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#" id="homeLink" aria-label="Little Library home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 5.75c2.8-.9 5.3-.45 7.5 1.15v12c-2.2-1.6-4.7-2.05-7.5-1.15v-12Zm15 0c-2.8-.9-5.3-.45-7.5 1.15v12c2.2-1.6 4.7-2.05 7.5-1.15v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>little library</span>
+        </a>
+        <span class="privacy-label"><span aria-hidden="true">●</span> Your books stay on this device</span>
+      </header>
 
-      <section class="counter-panel" aria-labelledby="counter-label">
-        <p id="counter-label" class="counter-label">Button clicks</p>
-        <output id="clickCount" class="counter-value" aria-live="polite">0</output>
-        <div class="button-row">
-          <button id="clickButton" class="button button-primary" type="button">Count a click</button>
-          <button id="resetButton" class="button button-secondary" type="button">Reset</button>
-        </div>
+      <section class="welcome" aria-labelledby="page-title">
+        <p class="eyebrow">A quiet place for your reading</p>
+        <h1 id="page-title">Your books,<br><span>all in one place.</span></h1>
+        <p class="welcome-copy">Bring your PDFs together, pick up a recent read, and keep a little history of the books you open.</p>
       </section>
 
-      <button id="colorButton" class="button button-color" type="button">
-        <span class="color-swatch" aria-hidden="true"></span>
-        Change background
-      </button>
-      <p id="colorStatus" class="visually-hidden" aria-live="polite"></p>
-      <p class="footer-note">Made for the open web. Packaged with Docker.</p>
+      <nav class="library-nav" aria-label="Library views">
+        <button class="nav-button is-active" type="button" data-view="library" aria-current="page">My books <span id="bookCount" class="nav-count">0</span></button>
+        <button class="nav-button" type="button" data-view="recent">Recent</button>
+        <button class="nav-button" type="button" data-view="history">History</button>
+      </nav>
+
+      <section id="libraryView" class="library-view" aria-labelledby="viewTitle">
+        <div class="view-heading">
+          <div>
+            <p id="viewEyebrow" class="eyebrow">Your shelf</p>
+            <h2 id="viewTitle">My books</h2>
+          </div>
+          <button id="addBookButton" class="add-book-button" type="button">
+            <span aria-hidden="true">+</span> Add a book
+          </button>
+          <input id="pdfInput" class="visually-hidden" type="file" accept=".pdf,application/pdf" aria-label="Choose a PDF book">
+        </div>
+        <div id="bookList" class="book-grid"></div>
+      </section>
+
+      <section id="readerView" class="reader-view" aria-labelledby="readerTitle" hidden>
+        <div class="reader-toolbar">
+          <button id="backToBooks" class="text-button" type="button">← Back to books</button>
+          <a id="downloadBook" class="download-button" download>Download PDF</a>
+        </div>
+        <div class="reader-heading">
+          <div>
+            <p id="readerAuthor" class="eyebrow"></p>
+            <h2 id="readerTitle">PDF reader</h2>
+          </div>
+        </div>
+        <iframe id="pdfViewer" class="pdf-viewer" title="PDF book reader"></iframe>
+      </section>
+
+      <dialog id="bookDialog" class="book-dialog">
+        <form id="bookForm" class="book-form">
+          <p class="eyebrow">Add to your shelf</p>
+          <h2>One more for the library.</h2>
+          <p id="selectedFileName" class="selected-file"></p>
+          <label for="bookTitle">Book title</label>
+          <input id="bookTitle" name="title" type="text" maxlength="160" required autocomplete="off">
+          <label for="bookAuthor">Author <span class="optional-label">optional</span></label>
+          <input id="bookAuthor" name="author" type="text" maxlength="120" autocomplete="off">
+          <div class="dialog-actions">
+            <button id="cancelAddBook" class="cancel-button" type="button">Cancel</button>
+            <button class="add-book-button" type="submit">Add PDF</button>
+          </div>
+        </form>
+      </dialog>
+
+      <p id="appStatus" class="status-message" role="status" aria-live="polite"></p>
+      <footer class="site-footer">
+        <span>Your reading, your space.</span>
+        <span>PDFs are stored locally in this browser.</span>
+      </footer>
     </main>
   </body>
 </html>
